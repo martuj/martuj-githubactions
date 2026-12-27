@@ -1,13 +1,5 @@
-FROM node:22-alpine
+FROM nginx:alpine
 
-WORKDIR /app
+COPY index.html /usr/share/nginx/html/index.html
 
-COPY package*.json ./
-
-RUN npm install --omit=dev
-
-COPY app.js .
-
-EXPOSE 3000
-
-CMD ["node", "app.js"]
+EXPOSE 80
